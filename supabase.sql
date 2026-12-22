@@ -14,6 +14,11 @@ alter table public.submissions
 
 alter table public.submissions enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant insert on table public.submissions to anon;
+grant select on table public.submissions to authenticated;
+grant usage, select on sequence public.submissions_id_seq to anon;
+
 drop policy if exists "Public can submit contributions" on public.submissions;
 create policy "Public can submit contributions"
 on public.submissions
