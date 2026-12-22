@@ -1,1 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Organizer's collection — The Her Edition</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css"></head><body><header class="topbar"><a class="brand" href="/">the <em>her</em> edition<span>.</span></a><span class="star">✳</span></header><main class="admin-wrap"><p class="eyebrow">Just for the organizer &nbsp; / &nbsp; keep the surprise</p><h1>Little notes,<br><em>lots of love.</em></h1><p class="admin-intro">A private collection of the words and photos sent in for her scrapbook.</p><p id="loading" role="status">Gathering the memories...</p><div id="entries"></div></main><script src="/admin.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Organizer's collection — The Her Edition</title>
+  <link rel="stylesheet" href="./public/style.css">
+  <link rel="stylesheet" href="./public/admin.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">the <em>her</em> edition<span>.</span></a><span class="star">✳</span></header>
+  <main class="admin-wrap">
+    <p class="eyebrow">Just for the organizer &nbsp; / &nbsp; keep the surprise</p>
+    <h1>Little notes,<br><em>lots of love.</em></h1>
+
+    <form id="login" class="admin-login">
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="button button-dark">Sign in</button>
+      <p id="login-status" role="status"></p>
+    </form>
+
+    <section id="collection" hidden>
+      <p class="admin-intro">A private collection of the words and photos sent in for her scrapbook.</p>
+      <button id="sign-out" type="button" class="text-button">Sign out</button>
+      <p id="loading" role="status">Gathering the memories...</p>
+      <div id="entries"></div>
+    </section>
+  </main>
+  <script type="module" src="./public/admin.js"></script>
+</body>
+</html>
