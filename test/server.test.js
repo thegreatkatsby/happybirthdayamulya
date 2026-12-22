@@ -1,0 +1,15 @@
+'use strict';
+const {test,after} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const sharp = require('sharp');
+const {makeApp} = require('../server');
+let dir,server,base;
+const ready = (async()=>{dir=await fs.mkdtemp(path.join(os.tmpdir(),'her-test-'));server=makeApp({dataDir:dir,adminPassword:'a-very-long-test-password'}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));base='http://127.0.0.1:'+server.address().port;})();
+after(async()=>{if(server)await new Promise(r=>server.close(r));if(dir)await fs.rm(dir,{recursive:true,force:true});});
+test('requires strong admin password',()=>assert.throws(()=>makeApp({dataDir:'.',adminPassword:'short'})));
+test('home loads; inbox and photos are protected',async()=>{await ready;assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/admin')).status,401);assert.equal((await fetch(base+'/admin/entries')).status,401);assert.equal((await fetch(base+'/data/entries')).status,404);assert.equal((await fetch(base+'/admin/image/123.jpg')).status,401);});
+test('rejects empty and invalid submissions',async()=>{await ready;let f=new FormData();f.set('name','Friend');f.set('consent','yes');assert.equal((await fetch(base+'/api/submissions',{method:'POST',body:f})).status,400);f.set('wish','Happy birthday');f.delete('consent');assert.equal((await fetch(base+'/api/submissions',{method:'POST',body:f})).status,400);f.set('consent','yes');f.append('photos',new Blob(['not an image'],{type:'image/jpeg'}),'fake.jpg');assert.equal((await fetch(base+'/api/submissions',{method:'POST',body:f})).status,400);});
+test('saves a valid contribution and protects its converted photo',async()=>{await ready;const input=await sharp({create:{width:3,height:3,channels:3,background:'#ff0088'}}).png().toBuffer();const f=new FormData();f.set('name','A friend');f.set('memory','The best day');f.set('wish','Lots of joy');f.set('signature','With love');f.set('consent','yes');f.append('photos',new Blob([input],{type:'image/png'}),'moment.png');const sent=await fetch(base+'/api/submissions',{method:'POST',body:f});assert.equal(sent.status,201);const auth='Basic '+Buffer.from('organizer:a-very-long-test-password').toString('base64');const list=await (await fetch(base+'/admin/entries',{headers:{authorization:auth}})).json();assert.equal(list.length,1);assert.equal(list[0].memory,'The best day');assert.equal(list[0].photos.length,1);const image='/admin/image/'+list[0].photos[0];assert.equal((await fetch(base+image)).status,401);let r=await fetch(base+image,{headers:{authorization:auth}});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/jpeg');assert.equal((await sharp(Buffer.from(await r.arrayBuffer())).metadata()).format,'jpeg');});

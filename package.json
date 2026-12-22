@@ -1,0 +1,19 @@
+{
+  "name": "the-her-edition",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private collection box for a collaborative birthday scrapbook",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.35.6"
+  }
+}
