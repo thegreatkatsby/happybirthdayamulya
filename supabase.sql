@@ -16,6 +16,7 @@ alter table public.submissions enable row level security;
 
 grant usage on schema public to anon, authenticated;
 grant insert on table public.submissions to anon;
+grant select on table public.submissions to anon;
 grant select on table public.submissions to authenticated;
 grant usage, select on sequence public.submissions_id_seq to anon;
 
@@ -33,9 +34,16 @@ for select
 to authenticated
 using (true);
 
+drop policy if exists "Public can read contributions" on public.submissions;
+create policy "Public can read contributions"
+on public.submissions
+for select
+to anon
+using (true);
+
 insert into storage.buckets (id, name, public)
 values ('scrapbook', 'scrapbook', false)
-on conflict (id) do update set public = false;
+on conflict (id) do update set public = true;
 
 drop policy if exists "Public can upload scrapbook photos" on storage.objects;
 create policy "Public can upload scrapbook photos"
@@ -49,4 +57,11 @@ create policy "Authenticated organizers can read scrapbook photos"
 on storage.objects
 for select
 to authenticated
+using (bucket_id = 'scrapbook');
+
+drop policy if exists "Public can read scrapbook photos" on storage.objects;
+create policy "Public can read scrapbook photos"
+on storage.objects
+for select
+to anon
 using (bucket_id = 'scrapbook');
