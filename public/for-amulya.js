@@ -32,17 +32,40 @@ async function loadFriends() {
   }
 
   list.replaceChildren();
-  data.forEach((entry, index) => {
+  const merged = [];
+  data.forEach(entry => {
+    const nameKey = (entry.name || '').trim().toLowerCase();
+    const duplicateKey = nameKey.startsWith('aldrin') ? 'aldrin' : nameKey;
+    const existing = merged.find(item => item.mergeKey === duplicateKey);
+    if (existing) {
+      existing.photos = [...(existing.photos || []), ...(entry.photos || [])];
+      existing.memory = existing.memory || entry.memory;
+      existing.wish = existing.wish || entry.wish;
+      existing.signature = existing.signature || entry.signature;
+      existing.relationship = existing.relationship || entry.relationship;
+      return;
+    }
+    merged.push({
+      mergeKey: duplicateKey,
+      ...entry,
+      photos: [...(entry.photos || [])]
+    });
+  });
+
+  merged.forEach((entry, index) => {
     const card = el('article', 'friend-card');
     const photo = el('div', 'friend-photo');
 
     if (entry.photos?.length) {
-      const image = document.createElement('img');
-      const { data: publicPhoto } = supabase.storage.from('scrapbook').getPublicUrl(entry.photos[index % entry.photos.length]);
-      image.src = publicPhoto.publicUrl;
-      image.alt = `A memory shared by ${entry.name || 'a friend'}`;
-      image.loading = 'lazy';
-      photo.append(image);
+      photo.classList.add('friend-photo-gallery');
+      entry.photos.forEach((path, photoIndex) => {
+        const image = document.createElement('img');
+        const { data: publicPhoto } = supabase.storage.from('scrapbook').getPublicUrl(path);
+        image.src = publicPhoto.publicUrl;
+        image.alt = `Photo ${photoIndex + 1} shared by ${entry.name || 'a friend'}`;
+        image.loading = 'lazy';
+        photo.append(image);
+      });
     } else {
       const fallback = el('div', 'photo-fallback', ['♡', '✿', '✦'][index % 3]);
       photo.append(fallback);
