@@ -13,6 +13,20 @@ const success = document.querySelector('#success');
 const memoryLaneList = document.querySelector('#memory-lane-list');
 const memoryLaneStatus = document.querySelector('#memory-lane-status');
 
+const friendWishes = {
+  2: 'Amulya, happiest birthday to you — may this next chapter feel as warm, loved and full of joy as the people celebrating you today.',
+  3: 'Amulya, happy 22nd! May abundance find you in every form — happiness, health, success and adventures — and may you always know how fiercely your people are in your corner.',
+  4: 'Happy birthday, Amulya! 🎉 May the year ahead bring you bright plans, big laughs and more reasons to celebrate.',
+  5: 'Happy 22nd, Amulya! May your next year be cheerful, optimistic and exactly as adventurous as you are — and may you find the thing you are looking for.',
+  6: 'Happy birthday, Amulya! Here’s to a wonderful year ahead, with good memories replacing weekday bunking and every new chapter bringing something to smile about.',
+  7: 'Happiest birthday, Amulya! Keep rocking, keep collecting the wonderfully chaotic moments and may this year bring you love, laughter and better jokes for everyone.',
+  8: 'Happy birthday, Amulya! Wishing you a bright, beautiful year filled with reasons to laugh.',
+  9: 'Happy birthday, Amulya! May your year ahead be joyful, camera-ready and full of people who make ordinary moments feel special.',
+  10: 'Happy, happy birthday, Amulya! May you keep bringing sparkle wherever you go and collect many more delightful side quests along the way.',
+  11: 'Happiest birthday to the cutest, sweetest, brightest Amulya! May there be all the happiness and health, endless laughter and so much love in your year ahead.',
+  12: 'Happiest birthday, Amulya! May you receive everything you desire and deserve, and may the beautifully silly, joyful little things stay in your life for always.'
+};
+
 async function loadMemoryLane() {
   const { data: entries, error } = await supabase
     .from('submissions')
@@ -50,13 +64,23 @@ async function loadMemoryLane() {
       copy.append(relationship);
     }
 
-    for (const [label, value] of [['A favorite memory', entry.memory], ['Birthday wish', entry.wish]]) {
-      if (value) {
-        const block = document.createElement('blockquote');
-        block.textContent = value;
-        block.setAttribute('aria-label', label);
-        copy.append(block);
-      }
+    const wish = document.createElement('p');
+    wish.className = 'memory-stop-wish-label';
+    wish.textContent = `A birthday wish from ${entry.name || 'a friend'}`;
+    copy.append(wish);
+    const wishBlock = document.createElement('blockquote');
+    wishBlock.textContent = friendWishes[entry.id] || entry.wish || 'Wishing you a year full of joy, love and wonderful new memories.';
+    wishBlock.setAttribute('aria-label', 'Birthday wish');
+    copy.append(wishBlock);
+
+    if (entry.memory) {
+      const memoryLabel = document.createElement('p');
+      memoryLabel.className = 'memory-stop-memory-label';
+      memoryLabel.textContent = 'The memory they brought';
+      const memory = document.createElement('p');
+      memory.className = 'memory-stop-memory';
+      memory.textContent = entry.memory;
+      copy.append(memoryLabel, memory);
     }
 
     if (entry.signature) {
