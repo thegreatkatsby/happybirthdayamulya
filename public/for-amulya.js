@@ -29,42 +29,21 @@ function loadAddedPhotos() {
   const grid = document.querySelector('#joy-grid');
   if (!grid) return;
   grid.replaceChildren();
-  const chapters = [
-    { title: 'BIG BEAR', note: '2025 · one for the trip', offset: 0 },
-    { title: 'UCLA', note: 'little afternoons together', offset: 5 },
-    { title: 'BERKELEY', note: 'save this feeling', offset: 9 }
-  ];
-  chapters.forEach((chapter, chapterIndex) => {
-    const panel = el('article', 'scrapbook-chapter');
-    panel.style.setProperty('--chapter', chapterIndex);
-    const title = el('h3', 'scrapbook-title');
-    [...chapter.title].forEach((letter, i) => {
-      const span = el('span', `title-letter title-letter-${i % 5}`, letter === ' ' ? '\u00a0' : letter);
-      title.append(span);
-    });
-    panel.append(title);
-    panel.append(el('p', 'scrapbook-note', chapter.note));
-
-    const count = chapterIndex === 2 ? 4 : 5;
-    addedPhotos.slice(chapter.offset, chapter.offset + count).forEach((file, photoIndex) => {
-      const photo = el('figure', `scrapbook-photo scrapbook-photo-${photoIndex % 5}`);
-      const button = el('button', 'scrapbook-photo-button');
-      const image = document.createElement('img');
-      image.src = `./amulya-gallery/${encodeURI(file)}`;
-      image.alt = `A moment to cherish of Amulya, photograph ${chapter.offset + photoIndex + 1}`;
-      image.loading = 'lazy';
-      button.append(image);
-      button.addEventListener('click', () => openPhotoDialog(image.src, 'A moment to cherish.'));
-      photo.append(button);
-      panel.append(photo);
-    });
-    grid.append(panel);
+  const notes = ['a little moment', 'keep this close', 'my favorite kind of day', 'remember this feeling', 'one for the scrapbook'];
+  addedPhotos.forEach((file, index) => {
+    const photo = el('figure', `joy-photo scrapbook-photo scrapbook-photo-${index % 6}`);
+    photo.append(el('span', 'scrapbook-tape'));
+    const button = el('button', 'joy-photo-button scrapbook-photo-button');
+    const image = document.createElement('img');
+    image.src = `./amulya-gallery/${encodeURI(file)}`;
+    image.alt = `A moment to cherish of Amulya, photograph ${index + 1}`;
+    image.loading = 'lazy';
+    button.append(image);
+    button.addEventListener('click', () => openPhotoDialog(image.src, 'A moment to cherish.'));
+    photo.append(button);
+    photo.append(el('figcaption', 'scrapbook-caption', notes[index % notes.length]));
+    grid.append(photo);
   });
-
-  const prev = document.querySelector('.chapter-prev');
-  const next = document.querySelector('.chapter-next');
-  prev.addEventListener('click', () => grid.scrollBy({ left: -grid.clientWidth * .86, behavior: 'smooth' }));
-  next.addEventListener('click', () => grid.scrollBy({ left: grid.clientWidth * .86, behavior: 'smooth' }));
 }
 
 function openPhotoDialog(src, caption) {
