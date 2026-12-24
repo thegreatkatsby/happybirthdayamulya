@@ -30,21 +30,19 @@ function loadAddedPhotos() {
   if (!grid) return;
   grid.replaceChildren();
   const notes = [
-    'a little moment I would keep forever',
-    'the kind of day worth bottling',
-    'proof that laughter found us',
-    'my favorite kind of chaos',
-    'you make ordinary days glow',
-    'one of those memories that stays',
-    'still smiling at this',
-    'more afternoons like this, please',
-    'love lives in little things',
-    'would choose this moment again',
-    'a whole lot of happy in one frame',
-    'this feeling deserves a scrapbook',
-    'keep close — this is us',
-    'just one of all the reasons',
-    'a memory wrapped in sunlight'
+    'postcards from places you made brighter',
+    'you, in your dinner-date glow',
+    'a splash of colour, just like you',
+    'next stop: everywhere joy follows',
+    'green looks good on a happy heart',
+    'tiny red-dress main-character moment',
+    'sweet treat, sweeter smile',
+    'favorite people, favorite table',
+    'glowing even in the quiet',
+    'stairs are simply another runway',
+    'collecting people and good stories',
+    'one more moment for the keepsake box',
+    'the smile that lights up the whole frame'
   ];
   addedPhotos.forEach((file, index) => {
     const photo = el('figure', `joy-photo scrapbook-photo scrapbook-photo-${index % 6}`);
