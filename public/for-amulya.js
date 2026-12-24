@@ -20,18 +20,21 @@ const addedPhotos = [
   'WhatsApp Image 2026-12-24 at 09.41.50.jpeg',
   'WhatsApp Image 2026-12-24 at 09.42.11.jpeg',
   'WhatsApp Image 2026-12-24 at 09.42.58.jpeg',
-  'WhatsApp Image 2026-12-24 at 09.43.00.jpeg'
+  'WhatsApp Image 2026-12-24 at 09.43.00.jpeg',
+  'WhatsApp Image 2026-12-24 at 10.01.22.jpeg',
+  'WhatsApp Image 2026-12-24 at 10.01.23.jpeg'
 ];
 
 function loadAddedPhotos() {
   const grid = document.querySelector('#joy-grid');
   if (!grid) return;
-  addedPhotos.forEach((file, index) => {
+  grid.classList.add('memory-strip');
+  addedPhotos.concat(addedPhotos).forEach((file, index) => {
     const figure = el('figure', 'joy-photo');
     const button = el('button', 'joy-photo-button');
     const image = document.createElement('img');
     image.src = `./amulya-gallery/${encodeURI(file)}`;
-    image.alt = `A moment to cherish of Amulya, photograph ${index + 1}`;
+    image.alt = `A moment to cherish of Amulya, photograph ${(index % addedPhotos.length) + 1}`;
     image.loading = 'lazy';
     button.append(image);
     button.addEventListener('click', () => openPhotoDialog(image.src, 'A moment to cherish.'));
