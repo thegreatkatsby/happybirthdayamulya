@@ -3,69 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f3">
-  <title>For Amulya ♡</title>
+  <meta name="theme-color" content="#1c4132">
+  <title>For Amulya · The Her Edition</title>
   <link rel="stylesheet" href="./for-amulya.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <span class="cloud cloud-a"></span>
-    <span class="cloud cloud-b"></span>
-    <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
-    <span class="sparkle s3">♡</span><span class="sparkle s4">✦</span>
-  </div>
-
-  <main>
-    <section class="opening" id="opening">
-      <div class="intro-copy">
-        <p class="tiny-label">A little birthday universe</p>
-        <h1>For you,<br><em>Amulya.</em></h1>
-        <p class="intro-text">A pocketful of love, happy memories, and all the people who are cheering for you.</p>
-        <button class="open-button" id="open-gift" type="button">
-          <span>Open your surprise</span>
-          <b aria-hidden="true">♡</b>
-        </button>
+  <a class="skip-link" href="#letter">Skip to the birthday letter</a>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="The Her Edition, back to the top">the <em>her</em> edition<span>.</span></a>
+    <span class="masthead-note">A LITTLE BOOK, MADE TOGETHER</span>
+    <span class="masthead-flower" aria-hidden="true">✳</span>
+  </header>
+  <main id="top">
+    <section class="cover" aria-labelledby="title">
+      <div class="cover-border" aria-hidden="true"></div>
+      <div class="cover-copy">
+        <p class="eyebrow cover-label">A BIRTHDAY SURPRISE <span>/</span> MADE WITH LOVE</p>
+        <h1 id="title">Happy<br>birthday,<br><em>Amulya.</em></h1>
+        <p class="cover-intro">A little book of the people, pictures and memories that make your world brighter.</p>
+        <a class="button button-light" href="#letter">OPEN YOUR LITTLE BOOK <span aria-hidden="true">↗</span></a>
+        <p class="cover-postscript">For you, with all our love ♡</p>
       </div>
-      <div class="gift-wrap" aria-hidden="true">
-        <div class="bow">‹<b>♡</b>›</div>
-        <div class="gift-box">
-          <div class="ribbon"></div>
-          <span class="gift-star">✦</span>
+      <div class="birthday-moment">
+        <div class="stamp" aria-hidden="true">MADE<br><em>with love</em><br><small>JUST FOR YOU</small></div>
+        <p class="cake-caption">make a little wish <span aria-hidden="true">↘</span></p>
+        <button class="cake-button" id="cake" type="button" aria-label="Make a wish and blow out the birthday candles" aria-pressed="false">
+          <svg viewBox="0 0 240 230" aria-hidden="true">
+            <ellipse cx="120" cy="217" rx="100" ry="9" fill="#152e24" opacity=".28"/>
+            <path d="M34 199 Q120 218 206 199 L206 210 Q120 227 34 210Z" fill="#fff1dc"/>
+            <path d="M54 116 Q120 96 186 116 L186 190 Q120 210 54 190Z" fill="#c66559"/>
+            <path d="M54 176 Q120 196 186 176 L186 190 Q120 210 54 190Z" fill="#a94f4c"/>
+            <ellipse cx="120" cy="116" rx="66" ry="20" fill="#fff1df"/>
+            <path d="M54 116 Q63 132 71 121 Q79 143 88 124 Q97 142 107 123 Q116 140 126 124 Q137 143 147 124 Q158 141 168 121 Q178 137 186 116 L186 130 Q177 144 168 132 Q158 151 147 136 Q136 152 125 136 Q116 151 107 135 Q97 154 87 136 Q78 153 69 135 Q59 149 54 130Z" fill="#fff4e4"/>
+            <g fill="#f6beaa"><circle cx="75" cy="157" r="4"/><circle cx="98" cy="164" r="4"/><circle cx="120" cy="167" r="4"/><circle cx="142" cy="164" r="4"/><circle cx="165" cy="157" r="4"/></g>
+            <g fill="#f9e6d1" stroke="#cc7770" stroke-width="3"><rect x="77" y="68" width="11" height="43" rx="3"/><rect x="114" y="59" width="11" height="52" rx="3"/><rect x="151" y="68" width="11" height="43" rx="3"/></g>
+            <g fill="#f6bc5d"><path class="flame flame-one" d="M82 66 C72 59 79 50 82 45 C85 50 92 59 82 66Z"/><path class="flame flame-two" d="M119 57 C109 50 116 41 119 36 C122 41 129 50 119 57Z"/><path class="flame flame-three" d="M156 66 C146 59 153 50 156 45 C159 50 166 59 156 66Z"/></g>
+            <path class="smoke" d="M82 47c-8-7 6-9 0-16m37 7c-8-7 6-9 0-16m37 25c-8-7 6-9 0-16"/>
+          </svg>
+        </button>
+        <p class="cake-hint" id="cake-status" aria-live="polite">Tap the cake to blow out the candles</p>
+        <div id="confetti" class="confetti" aria-hidden="true"></div>
+      </div>
+      <span class="cover-index" aria-hidden="true">THE HER EDITION &nbsp; / &nbsp; A COLLECTIVE KEEPSAKE</span>
+    </section>
+
+    <section class="letter-section" id="letter" aria-labelledby="letter-title">
+      <div class="section-kicker"><span>01 / A LITTLE BIRTHDAY WISH</span><span aria-hidden="true">✳</span></div>
+      <div class="letter-grid">
+        <div><p class="script-note">Dear Amulya,</p><h2 id="letter-title">You are<br><em>something</em><br>special.</h2></div>
+        <div class="letter-copy">
+          <p>Amulya, you make the world around you a little warmer, a little brighter and a lot more wonderful simply by being in it.</p>
+          <p>May this year bring you the kind of joy that stays, beautiful surprises, big dreams and so many more moments worth keeping. You deserve to feel celebrated today and always.</p>
+          <p class="signature-note">With so much love, from your people ♡</p>
+          <a class="text-link" href="#friends">FOLLOW THE MEMORY TRAIL <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="letter" id="letter">
-      <p class="tiny-label">Dear Amulya</p>
-      <h2>Here is what<br>your people want you to know.</h2>
-      <p>Scroll slowly. There are little stories, loud laughs, quiet comforts, and 23 photos tucked along the way.</p>
-      <a href="#friends" class="scroll-cue">Follow the memory trail <span>↓</span></a>
+    <section class="trail-section" id="friends" aria-labelledby="trail-title">
+      <div class="trail-header">
+        <div><p class="eyebrow">02 / MADE OF REAL MEMORIES</p><h2 id="trail-title">A little trail<br>of <em>big love.</em></h2></div>
+        <p>Each page belongs to someone who is cheering for you. Take your time with their words and the moments they chose to share.</p>
+      </div>
+      <div class="trail-rule"><span>THE MEMORY TRAIL</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
+      <div id="friends-list" class="friends-list" aria-live="polite"><p class="loading-love">Gathering every little love note…</p></div>
+      <div class="refresh-area"><button class="refresh-button" id="refresh" type="button">REFRESH THE LOVE NOTES <span aria-hidden="true">↻</span></button><p id="refresh-status" role="status"></p></div>
     </section>
 
-    <section class="trail-section" id="friends">
-      <div class="trail-heading">
-        <p class="tiny-label">Made of real memories</p>
-        <h2>A trail of people<br><em>who love you.</em></h2>
-      </div>
-      <div class="thread" aria-hidden="true"></div>
-      <div id="friends-list" class="friends-list" aria-live="polite">
-        <p class="loading-love">Gathering every little love note...</p>
-      </div>
-    </section>
-
-    <section class="finale">
-      <span class="finale-flower" aria-hidden="true">✿</span>
-      <p class="tiny-label">One more thing</p>
-      <h2>May this be your<br><em>softest, brightest year yet.</em></h2>
-      <p>Happy birthday, Amulya. The world is luckier with you in it.</p>
-      <div class="cake" aria-hidden="true">
-        <span class="flame">✦</span>
-        <div class="cake-top"></div>
-        <div class="cake-base"></div>
-      </div>
-    </section>
+    <footer class="finale">
+      <p class="eyebrow">A LITTLE BOOK, MADE TOGETHER</p>
+      <span class="finale-flower" aria-hidden="true">✳</span>
+      <h2>Here's to you,<br><em>Amulya.</em></h2>
+      <p>And all the beautiful moments still to come.</p>
+      <a href="#top">BACK TO THE BEGINNING &nbsp; ↑</a>
+    </footer>
   </main>
-
-  <script type="module" src="./for-amulya.js"></script>
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close photo">×</button><p class="eyebrow" id="photo-dialog-title">A MOMENT TO KEEP</p><img id="dialog-image" alt=""><p class="dialog-caption" id="dialog-caption"></p></div>
+  </dialog>
+  <script defer src="./for-amulya.js"></script>
 </body>
 </html>
