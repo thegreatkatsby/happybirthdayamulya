@@ -29,9 +29,26 @@ function loadAddedPhotos() {
   const grid = document.querySelector('#joy-grid');
   if (!grid) return;
   grid.replaceChildren();
-  const notes = ['a little moment', 'keep this close', 'my favorite kind of day', 'remember this feeling', 'one for the scrapbook'];
+  const notes = [
+    'a little moment I would keep forever',
+    'the kind of day worth bottling',
+    'proof that laughter found us',
+    'my favorite kind of chaos',
+    'you make ordinary days glow',
+    'one of those memories that stays',
+    'still smiling at this',
+    'more afternoons like this, please',
+    'love lives in little things',
+    'would choose this moment again',
+    'a whole lot of happy in one frame',
+    'this feeling deserves a scrapbook',
+    'keep close — this is us',
+    'just one of all the reasons',
+    'a memory wrapped in sunlight'
+  ];
   addedPhotos.forEach((file, index) => {
     const photo = el('figure', `joy-photo scrapbook-photo scrapbook-photo-${index % 6}`);
+    photo.style.setProperty('--photo-index', index);
     photo.append(el('span', 'scrapbook-tape'));
     const button = el('button', 'joy-photo-button scrapbook-photo-button');
     const image = document.createElement('img');
