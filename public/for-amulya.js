@@ -9,6 +9,46 @@ let supabase;
 let loading = false;
 let lastPhotoButton;
 
+const addedPhotos = [
+  'WhatsApp Image 2026-12-24 at 09.21.48.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.33.10.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.34.17.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.34.58.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.35.20.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.38.20.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.40.36.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.41.50.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.42.11.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.42.58.jpeg',
+  'WhatsApp Image 2026-12-24 at 09.43.00.jpeg'
+];
+
+function loadAddedPhotos() {
+  const grid = document.querySelector('#joy-grid');
+  if (!grid) return;
+  addedPhotos.forEach((file, index) => {
+    const figure = el('figure', 'joy-photo');
+    const button = el('button', 'joy-photo-button');
+    const image = document.createElement('img');
+    image.src = `./amulya-gallery/${encodeURI(file)}`;
+    image.alt = `A moment to cherish of Amulya, photograph ${index + 1}`;
+    image.loading = 'lazy';
+    button.append(image);
+    button.addEventListener('click', () => openPhotoDialog(image.src, 'A moment to cherish.'));
+    figure.append(button);
+    grid.append(figure);
+  });
+}
+
+function openPhotoDialog(src, caption) {
+  lastPhotoButton = document.activeElement;
+  dialogImage.src = src;
+  dialogImage.alt = 'A moment to cherish';
+  dialogCaption.textContent = caption;
+  dialog.showModal();
+  document.querySelector('.dialog-close').focus();
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -144,4 +184,5 @@ cake.addEventListener('click', () => {
   }
 });
 
+loadAddedPhotos();
 loadFriends();
